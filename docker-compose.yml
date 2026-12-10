@@ -1,0 +1,73 @@
+services:
+  wireguard-gw:
+    image: alpine:3.19
+    container_name: wireguard-gw
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    sysctls:
+      - net.ipv4.ip_forward=1
+    volumes:
+      - ./gateway/entrypoint.sh:/entrypoint.sh
+      - wg-shared:/shared
+    networks:
+      wan-net:
+        ipv4_address: 172.20.0.10
+      lan-dipendenti:
+        ipv4_address: 172.20.10.2
+      lan-server-critici:
+        ipv4_address: 172.20.20.2
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+
+  remote-employee:
+    image: alpine:3.19
+    container_name: remote-employee
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      - wireguard-gw
+    volumes:
+      - ./client/entrypoint.sh:/entrypoint.sh
+      - wg-shared:/shared
+    networks:
+      wan-net:
+        ipv4_address: 172.20.0.50
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+
+  intranet-web:
+    image: nginx:alpine
+    container_name: intranet-web
+    volumes:
+      - ./intranet/index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      lan-dipendenti:
+        ipv4_address: 172.20.10.10
+
+  hr-server:
+    image: nginx:alpine
+    container_name: hr-server
+    volumes:
+      - ./hr-server/index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      lan-server-critici:
+        ipv4_address: 172.20.20.10
+
+volumes:
+  wg-shared:
+
+networks:
+  wan-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+  lan-dipendenti:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.10.0/24
+  lan-server-critici:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.20.0/24
