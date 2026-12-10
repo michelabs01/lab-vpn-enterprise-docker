@@ -44,6 +44,21 @@ flowchart LR
 
 ---
 
+## ⚡ Quickstart in 30 Secondi (Per Recruiter Tecnici)
+
+Vuoi avviare e testare l'intera infrastruttura aziendale senza eseguire i passaggi manuali? Esegui questi 4 comandi su qualsiasi macchina Linux con Docker:
+
+```bash
+git clone https://github.com/michelabs01/lab-vpn-enterprise-docker.git && cd lab-vpn-enterprise-docker
+docker compose up -d
+sleep 8 && ./scripts/auto_configure.sh
+./scripts/test_lab.sh
+```
+
+* **Cosa fa questo blocco:** avvia i 4 container e le 3 reti isolate, genera e scambia automaticamente le chiavi crittografiche WireGuard, applica le regole di micro-segmentazione `iptables` e verifica che la Intranet risponda mentre il server critico HR resti isolato.
+
+---
+
 ## 🛠️ Guida Operativa Passo-Passo (Dal Primo all'Ultimo Comando)
 
 ### Fase 1: Clonazione e Avvio dell'Infrastruttura Base
