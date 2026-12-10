@@ -23,25 +23,25 @@ Nelle aziende moderne, permettere ai dipendenti di lavorare da remoto (*Smart Wo
 
 ```mermaid
 flowchart LR
-    subgraph WAN [🌐 Rete Esterna / Internet - 172.20.0.0/24]
-        EMP[💻 Remote Employee\n172.20.0.50\nwg0: 10.13.13.2]
+    subgraph WAN [Rete Esterna / Internet - 172.20.0.0/24]
+        EMP[Remote Employee<br/>172.20.0.50<br/>wg0: 10.13.13.2]
     end
 
-    subgraph GW_ZONE [🛡️ Perimetro Aziendale]
-        GW[🔐 WireGuard Gateway + Firewall\nWAN: 172.20.0.10 | wg0: 10.13.13.1]
+    subgraph GW_ZONE [Perimetro Aziendale]
+        GW[WireGuard Gateway + Firewall<br/>WAN: 172.20.0.10 - wg0: 10.13.13.1]
     end
 
-    subgraph LAN1 [🟢 LAN Dipendenti - 172.20.10.0/24]
-        WEB[🌐 Portale Intranet\n172.20.10.10]
+    subgraph LAN1 [LAN Dipendenti - 172.20.10.0/24]
+        WEB[Portale Intranet<br/>172.20.10.10]
     end
 
-    subgraph LAN2 [🔴 LAN Riservata - 172.20.20.0/24]
-        HR[🗄️ Server Critico HR\n172.20.20.10]
+    subgraph LAN2 [LAN Riservata - 172.20.20.0/24]
+        HR[Server Critico HR<br/>172.20.20.10]
     end
 
-    EMP == "🔒 Tunnel WireGuard UDP 51820" ==> GW
-    GW -- "✅ ACCEPT (Traffico Autorizzato)" --> WEB
-    GW -.-x |"❌ DROP (Bloccato da iptables)"| HR
+    EMP == "Tunnel WireGuard UDP 51820" ==> GW
+    GW -- "ACCEPT - Traffico Autorizzato" --> WEB
+    GW -.-x |"DROP - Bloccato da iptables"| HR
 ```
 
 ---
